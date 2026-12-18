@@ -8,12 +8,12 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--coral:#E8735A;--coral-d:#C9573F;--coral-s:#FFE3DA;--cream:#FFF7EF;--ink:#3B2A26;--ink-s:#7A625A;--teal-s:#D7F0EB;--blue:#1A73E8}
+  :root{--coral:#E8735A;--coral-d:#C9573F;--coral-s:#FFE3DA;--cream:#FFF7EF;--sand:#F5E6D8;--ink:#3B2A26;--ink-s:#7A625A;--teal:#2F8F83;--teal-s:#D7F0EB;--green:#3FA36C;--green-s:#DDF3E5;--line:#EBD8C8;--blue:#1A73E8}
   *{box-sizing:border-box}
   body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:520px;margin:0 auto;padding:32px 20px 48px}
+  .wrap{max-width:540px;margin:0 auto;padding:32px 20px 48px}
   .top{text-align:center}
   .logo{width:84px;height:84px;border-radius:26px;background:var(--coral);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 24px -10px rgba(232,115,90,.6)}
   .logo svg{width:54px;height:54px}
@@ -21,44 +21,180 @@
   .sub{color:var(--ink-s);margin:6px 0 22px}
   .dl{display:block;padding:18px;background:var(--coral);color:#fff;text-decoration:none;font-weight:900;font-size:22px;border-radius:20px;text-align:center;box-shadow:0 10px 22px -8px rgba(201,87,63,.7)}
   .dl:active{transform:scale(.97)}
-  h2{font-size:22px;font-weight:900;margin:34px 0 12px}
+
+  /* Sección de instalación: caja con borde */
+  .install{margin-top:28px;border:2px solid var(--coral);border-radius:28px;padding:20px 16px 18px;background:#fff8f5}
+  .tag{display:inline-block;background:var(--coral);color:#fff;font-weight:900;font-size:14px;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:4px 12px}
+  .install h2{font-size:24px;font-weight:900;margin:10px 0 2px}
+  .install .note{color:var(--ink-s);font-size:16px;margin:0 0 14px}
   ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-  li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 1px 2px rgba(59,42,38,.06)}
+  li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:14px 14px;box-shadow:0 1px 2px rgba(59,42,38,.06)}
   .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px;margin-top:1px}
   .opt{display:block;color:var(--ink-s);font-size:15px;margin-top:2px}
   .b{display:inline-block;font-family:Roboto,system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--coral-d);background:var(--coral-s);border-radius:20px;padding:3px 12px;margin:4px 2px 0 0;box-shadow:0 0 0 2px var(--coral);white-space:nowrap}
-  .daily{background:var(--teal-s);border-radius:20px;padding:16px 18px}
-  details{margin-top:14px;color:var(--ink-s);font-size:16px}
-  summary{cursor:pointer;font-weight:700}
-  footer{text-align:center;color:var(--ink-s);font-size:15px;margin-top:32px}
+
+  /* Separador */
+  .done{margin:34px 0 8px;text-align:center}
+  .done .big{display:inline-flex;align-items:center;gap:10px;background:var(--green-s);color:#21704a;font-weight:900;font-size:20px;border-radius:30px;padding:12px 22px}
+  .done p{color:var(--ink-s);margin:12px 0 0;font-size:16px}
+  .rule{display:flex;align-items:center;gap:12px;color:var(--line);margin-top:22px}
+  .rule:before,.rule:after{content:"";flex:1;height:2px;background:var(--line)}
+  .rule span{color:var(--coral);font-size:22px}
+
+  /* Uso */
+  .tag2{background:var(--teal)}
+  .use h2{font-size:26px;font-weight:900;margin:10px 0 4px}
+  .lead{color:var(--ink-s);margin:0 0 16px}
+  h3{font-size:20px;font-weight:900;margin:30px 0 10px}
+  .card{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 1px 2px rgba(59,42,38,.06),0 8px 24px -16px rgba(59,42,38,.25)}
+  .feat{display:grid;gap:10px}
+  .feat .card{display:flex;gap:14px;align-items:center}
+  .emo{flex:none;width:48px;height:48px;border-radius:50%;background:var(--coral-s);display:grid;place-items:center;font-size:24px}
+  .feat b{display:block;font-size:18px}
+  .feat span{color:var(--ink-s);font-size:16px}
+
+  .phones{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:6px 0 4px}
+  .phone{position:relative;width:240px;min-height:300px;border:9px solid #241c1a;border-radius:34px;background:linear-gradient(#ddd6d0,#cfc6bf);padding:36px 12px 20px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+  .phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:60px;height:15px;border-radius:10px;background:#241c1a}
+  .phone.light{background:#fafafa;padding-left:8px;padding-right:8px}
+  .cap{font-size:15px;color:var(--ink-s);text-align:center;margin-top:8px;font-weight:700}
+  .tap{position:relative;animation:pulse 1.6s infinite}
+  .tap:after{content:"👆";position:absolute;right:-8px;bottom:-32px;font-size:26px;animation:poke 1.6s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 2px var(--coral)}50%{box-shadow:0 0 0 7px rgba(232,115,90,.35)}}
+  @keyframes poke{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .notif{background:#fff;border-radius:20px;padding:14px;font-family:Roboto,system-ui,sans-serif;font-size:14px;color:#202124;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+  .notif .src{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f6368;margin-bottom:6px}
+  .dot{width:18px;height:18px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+  .dot svg{width:12px;height:12px}
+  .notif .t{font-weight:700;font-size:15px}
+  .notif .acts{margin-top:12px}
+  .appscr{background:var(--cream);border-radius:18px;padding:12px;font-size:13px}
+  .appscr .hdr{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:10px}
+  .appscr .hdr i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--coral-s);display:grid;place-items:center}
+  .hero-c{background:var(--coral);color:#fff;border-radius:18px;padding:14px}
+  .hero-c b{font-size:17px;display:block}
+  .hero-c .go{background:#fff;color:var(--coral);font-weight:900;text-align:center;border-radius:12px;padding:10px;margin-top:10px;font-size:15px}
+  .hero-c .go.tap{box-shadow:0 0 0 2px #fff}
+  .prog{background:#fff;border-radius:16px;padding:12px;margin-top:8px}
+  .track{display:flex;gap:3px;margin-top:8px}
+  .track span{height:8px;border-radius:4px;background:var(--sand)}
+
+  .phases{display:grid;gap:8px}
+  .ph{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px}
+  .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--coral-s);color:var(--coral);font-weight:900;display:grid;place-items:center}
+  .ph b{display:block}
+  .ph span{color:var(--ink-s);font-size:16px}
+  .pill{display:inline-block;background:var(--coral-s);border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:700;font-size:16px}
+
+  details{background:#fff;border-radius:18px;padding:14px 18px;margin:8px 0}
+  summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:22px;color:var(--coral);line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{font-size:16px;margin:10px 0 2px;color:var(--ink-s)}
+  footer{text-align:center;color:var(--ink-s);font-size:15px;margin-top:36px}
+  @media (prefers-reduced-motion:reduce){.tap,.tap:after{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="paw" viewBox="26 26 56 56"><path fill="#fff" d="M39,64 a15,12 0 1,0 30,0 a15,12 0 1,0 -30,0 Z M29.5,47 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M41.5,38 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M55.5,38 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M67.5,47 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z"/></symbol>
+</svg>
+
 <div class="wrap">
   <div class="top">
-    <div class="logo"><svg viewBox="26 26 56 56"><path fill="#fff" d="M39,64 a15,12 0 1,0 30,0 a15,12 0 1,0 -30,0 Z M29.5,47 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M41.5,38 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M55.5,38 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M67.5,47 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z"/></svg></div>
+    <div class="logo"><svg><use href="#paw"/></svg></div>
     <h1>Pastillas de Aria</h1>
     <p class="sub">Te avisa cuándo darle la pastilla y lleva la cuenta por vos.</p>
     <a class="dl" href="https://github.com/maxpiens82/pastillas-aria/releases/latest/download/aria.apk">⬇️ Descargar la app</a>
   </div>
 
-  <h2>Cómo instalarla</h2>
-  <ol>
-    <li><span class="n">1</span><div>Tocá el botón de arriba.<span class="opt">Si pregunta, tocá <span class="b">Descargar de todos modos</span></span></div></li>
-    <li><span class="n">2</span><div>Cuando termina, tocá <span class="b">Abrir</span></div></li>
-    <li><span class="n">3</span><div>Tocá <span class="b">Instalar</span>
-      <span class="opt">Si dice que no puede: <span class="b">Configuración</span> → activá <b>Permitir de esta fuente</b> → volvé con ←</span>
-      <span class="opt">Si aparece Play Protect: <span class="b">Instalar de todas formas</span></span></div></li>
-    <li><span class="n">4</span><div>Abrí la app y seguí los pasos. Cuando pregunte, tocá <span class="b">Permitir</span></div></li>
-  </ol>
+  <!-- ============ INSTALACIÓN ============ -->
+  <section class="install">
+    <span class="tag">Parte 1</span>
+    <h2>Instalarla</h2>
+    <p class="note">Una sola vez · 5 minutos</p>
+    <ol>
+      <li><span class="n">1</span><div>Tocá el botón naranja de arriba.<span class="opt">Si pregunta, tocá <span class="b">Descargar de todos modos</span></span></div></li>
+      <li><span class="n">2</span><div>Cuando termina, tocá <span class="b">Abrir</span></div></li>
+      <li><span class="n">3</span><div>Tocá <span class="b">Instalar</span>
+        <span class="opt">Si dice que no puede: <span class="b">Configuración</span> → activá <b>Permitir de esta fuente</b> → volvé con ←</span>
+        <span class="opt">Si aparece Play Protect: <span class="b">Instalar de todas formas</span></span></div></li>
+      <li><span class="n">4</span><div>Abrí la app y seguí sus pasos. Cuando pregunte, tocá <span class="b">Permitir</span></div></li>
+    </ol>
+  </section>
 
-  <h2>Todos los días</h2>
-  <div class="daily">🔔 Te llega un aviso. Le das ½ pastilla a Aria y tocás <span class="b">Ya se la di ✓</span></div>
+  <div class="done">
+    <div class="big">🎉 ¡Listo, ya está instalada!</div>
+    <p>Lo que sigue es para cuando ya la estés usando.</p>
+    <div class="rule"><span>🐾</span></div>
+  </div>
 
-  <details>
-    <summary>¿No te llegan los avisos?</summary>
-    <p>En la app, tocá ⚙️ → «Mandar aviso de prueba». Si dice «Desactivados», tocá «Abrir ajustes de avisos» y activalos.</p>
-  </details>
+  <!-- ============ USO ============ -->
+  <section class="use">
+    <span class="tag tag2">Parte 2</span>
+    <h2>Cómo se usa</h2>
+    <p class="lead">Cuando le toca la pastilla, te llega un aviso. Le das ½ pastilla a Aria y tocás <b>«Ya se la di»</b>. Eso es todo.</p>
+
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="notif">
+            <div class="src"><span class="dot"><svg><use href="#paw"/></svg></span>Pastillas de Aria · ahora</div>
+            <div class="t">💊 Hora de la pastilla de Aria</div>
+            Dale ½ pastilla de Ocladerm. Después tocá «Ya se la di».
+            <div class="acts"><span class="b tap">Ya se la di ✓</span></div>
+          </div>
+        </div>
+        <div class="cap">Podés tocarlo directo en el aviso…</div>
+      </div>
+      <div>
+        <div class="phone light">
+          <div class="appscr">
+            <div class="hdr"><i>🐶</i>Pastillas de Aria</div>
+            <div class="hero-c">💊 ¡Es la hora!<b>Dale ½ pastilla a Aria</b><div class="go tap">✓ Ya se la di</div></div>
+            <div class="prog"><b>Etapa 1 de 4</b> · Cada 12 horas
+              <div class="track"><span style="flex:30;background:linear-gradient(90deg,var(--coral) 20%,var(--sand) 20%)"></span><span style="flex:7"></span><span style="flex:4"></span><span style="flex:4"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">…o adentro de la app</div>
+      </div>
+    </div>
+
+    <div class="feat" style="margin-top:22px">
+      <div class="card"><div class="emo">🔁</div><div><b>Si se te pasa</b><span>Te vuelve a avisar a los 30 minutos, y después cada un rato.</span></div></div>
+      <div class="card"><div class="emo">↩️</div><div><b>Si tocaste por error</b><span>Tocá «Deshacer», o entrá en «Ver todas las tomas» y tocá la toma para desmarcarla.</span></div></div>
+      <div class="card"><div class="emo">⚙️</div><div><b>Para cambiar la hora o los días</b><span>Tocá el engranaje arriba a la derecha.</span></div></div>
+    </div>
+
+    <h3>El tratamiento</h3>
+    <div class="phases">
+      <div class="ph"><div class="num">1</div><div><b>Cada 12 horas</b><span>Mañana y noche, durante 15 días</span></div></div>
+      <div class="ph"><div class="num">2</div><div><b>Una vez por día</b><span>Durante 7 días</span></div></div>
+      <div class="ph"><div class="num">3</div><div><b>Día por medio</b><span>Cada 48 horas, durante 7 días</span></div></div>
+      <div class="ph"><div class="num">4</div><div><b>Dos veces por semana</b><span>Los días que elijas, durante 15 días</span></div></div>
+    </div>
+    <div class="pill">💊 Siempre es ½ pastilla de Ocladerm 16 mg. La app cambia de etapa sola.</div>
+
+    <h3>¿Algún problema?</h3>
+    <details>
+      <summary>No me llegan los avisos</summary>
+      <p>En la app tocá ⚙️ → «Mandar aviso de prueba». Si dice «Desactivados», tocá «Abrir ajustes de avisos» y activalos. Fijate también que el teléfono no esté en «No molestar».</p>
+    </details>
+    <details>
+      <summary>Me equivoqué con el día o con cuántas le di</summary>
+      <p>Tocá ⚙️ → «Volver a configurar». Te vuelve a preguntar todo desde la hora.</p>
+    </details>
+    <details>
+      <summary>Le di la pastilla más tarde</summary>
+      <p>No pasa nada: tocá «Ya se la di» igual. La siguiente sigue en su horario de siempre.</p>
+    </details>
+    <details>
+      <summary>Me mandaron una versión nueva</summary>
+      <p>Descargala desde esta página e instalala igual que la primera vez (dice «Actualizar»). No se borra nada de lo anotado.</p>
+    </details>
+  </section>
 
   <footer>Hecha con cariño para Aria 🐾</footer>
 </div>

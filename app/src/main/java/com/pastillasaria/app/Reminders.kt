@@ -30,8 +30,8 @@ object Reminders {
     fun ensureChannel(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) {
-            val ch = NotificationChannel(CHANNEL, "Pastillas de Aria", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Avisos para darle la pastilla a Aria"
+            val ch = NotificationChannel(CHANNEL, "Pastillas de Arya", NotificationManager.IMPORTANCE_HIGH).apply {
+                description = "Avisos para darle la pastilla a Arya"
                 enableVibration(true)
             }
             nm.createNotificationChannel(ch)
@@ -83,7 +83,7 @@ object Reminders {
     fun notifyDose(ctx: Context, dose: Dose, total: Int, late: Boolean) {
         if (!canNotify(ctx)) return
         ensureChannel(ctx)
-        val title = if (late) "⏰ Aria todavía no tomó la pastilla" else "💊 Hora de la pastilla de Aria"
+        val title = if (late) "⏰ Arya todavía no tomó la pastilla" else "💊 Hora de la pastilla de Arya"
         val text = "Dale ½ pastilla de Ocladerm. Después tocá «Ya se la di»."
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_paw)
@@ -111,7 +111,7 @@ object Reminders {
             .setContentText("Cuando sea la hora te llega uno así.")
             .setStyle(
                 NotificationCompat.BigTextStyle().bigText(
-                    "Cuando sea la hora te llega uno así. Le das la pastilla a Aria y tocás «Ya se la di». Probá tocarlo ahora."
+                    "Cuando sea la hora te llega uno así. Le das la pastilla a Arya y tocás «Ya se la di». Probá tocarlo ahora."
                 )
             )
             .setPriority(NotificationCompat.PRIORITY_HIGH)

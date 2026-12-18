@@ -35,6 +35,6 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: Pastillas de Aria v1.${{ github.run_number }}
+          name: Pastillas de Arya v1.${{ github.run_number }}
           files: aria.apk
           make_latest: "true"

@@ -100,7 +100,7 @@ fun HomeScreen(
                 BigEmoji("🐶", size = 54.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Pastillas de Aria", style = MaterialTheme.typography.titleLarge)
+                    Text("Pastillas de Arya", style = MaterialTheme.typography.titleLarge)
                     Text(dayName(now.toLocalDate()), color = AriaColors.InkSoft)
                 }
                 IconButton(onClick = onOpenSettings, modifier = Modifier.size(52.dp)) {
@@ -157,7 +157,7 @@ private fun HeroCard(dose: Dose?, status: Status?, now: LocalDateTime, total: In
             Text("🎉", fontSize = 48.sp)
             Text("¡Terminó el tratamiento!", style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(6.dp))
-            Text("Aria tomó $givenCount de $total pastillas. ¡Muy bien!", style = MaterialTheme.typography.bodyLarge)
+            Text("Arya tomó $givenCount de $total pastillas. ¡Muy bien!", style = MaterialTheme.typography.bodyLarge)
         }
 
         status == Status.DUE || status == Status.LATE -> {
@@ -167,7 +167,7 @@ private fun HeroCard(dose: Dose?, status: Status?, now: LocalDateTime, total: In
             AriaCard(color = bg, contentColor = fg) {
                 Text(if (late) "⏰ Está atrasada" else "💊 ¡Es la hora!", style = MaterialTheme.typography.headlineMedium)
                 Spacer(Modifier.height(6.dp))
-                Text("Dale ½ pastilla a Aria", style = MaterialTheme.typography.titleLarge)
+                Text("Dale ½ pastilla a Arya", style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     if (late) "Era ${whenLabel(dose.time).lowercase()} (hace ${durationLabel(dose.time, now)})"

@@ -172,7 +172,7 @@ fun Onboarding(store: Store, resumeKey: Int, isRedo: Boolean, onDone: () -> Unit
 
                 when (step) {
                     0 -> {
-                        StepHeader("🐶", "¡Hola!", "Esta app te ayuda a darle a Aria sus pastillas en el horario justo.")
+                        StepHeader("🐶", "¡Hola!", "Esta app te ayuda a darle a Arya sus pastillas en el horario justo.")
                         AriaCard {
                             Note("🔔", "Te avisa con una notificación cuando le toca.")
                             Note("✅", "Cuando se la das, tocás «Ya se la di».")
@@ -213,7 +213,7 @@ fun Onboarding(store: Store, resumeKey: Int, isRedo: Boolean, onDone: () -> Unit
                     }
 
                     2 -> {
-                        StepHeader("⏰", "¿A qué hora le das la pastilla de la mañana?", "Elegí una hora en la que siempre estés con Aria.")
+                        StepHeader("⏰", "¿A qué hora le das la pastilla de la mañana?", "Elegí una hora en la que siempre estés con Arya.")
                         AriaCard { HourPicker(morningMin) { morningMin = it; givenCount = -1 } }
                         Spacer(Modifier.height(16.dp))
                         Note("🌙", "La de la noche va a ser 12 horas después: a las ${hhmm(morningMin + 12 * 60)}.")
@@ -300,7 +300,7 @@ fun Onboarding(store: Store, resumeKey: Int, isRedo: Boolean, onDone: () -> Unit
                             AriaCard {
                                 if (!denied || Build.VERSION.SDK_INT < 33) {
                                     Text("Tocá el botón de abajo. Va a aparecer una ventana como esta:")
-                                    DialogMock("¿Permitir que Pastillas de Aria te envíe notificaciones?", "No permitir", "Permitir")
+                                    DialogMock("¿Permitir que Pastillas de Arya te envíe notificaciones?", "No permitir", "Permitir")
                                     Text("Tocá «Permitir».", fontWeight = FontWeight.SemiBold)
                                 } else {
                                     Text("Parece que quedaron desactivados. No pasa nada:")
@@ -339,7 +339,7 @@ fun Onboarding(store: Store, resumeKey: Int, isRedo: Boolean, onDone: () -> Unit
                     }
 
                     8 -> {
-                        StepHeader("🧪", "Probemos un aviso", "Tocá el botón y fijate si arriba en la pantalla aparece un aviso de Aria.")
+                        StepHeader("🧪", "Probemos un aviso", "Tocá el botón y fijate si arriba en la pantalla aparece un aviso de Arya.")
                         BigActionButton("Mandar aviso de prueba") {
                             Reminders.testNotification(ctx)
                             tested = true
@@ -382,7 +382,7 @@ fun Onboarding(store: Store, resumeKey: Int, isRedo: Boolean, onDone: () -> Unit
                             }
                             Spacer(Modifier.height(12.dp))
                         }
-                        Note("🔔", "Cuando llegue el aviso, dale ½ pastilla a Aria y tocá «Ya se la di».")
+                        Note("🔔", "Cuando llegue el aviso, dale ½ pastilla a Arya y tocá «Ya se la di».")
                         Note("🔁", "Si no lo tocás, te vuelve a avisar a los 30 minutos.")
                         Note("⚙️", "Para cambiar la hora o los días, tocá el engranaje arriba a la derecha.")
                     }

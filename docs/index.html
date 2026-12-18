@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastillas de Aria · Cómo instalar la app</title>
+<meta name="description" content="Guía paso a paso para instalar la app que recuerda las pastillas de Aria.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#E8735A; --coral-d:#C9573F; --coral-s:#FFE3DA;
+    --cream:#FFF7EF; --sand:#F5E6D8; --ink:#3B2A26; --ink-s:#7A625A;
+    --teal:#2F8F83; --teal-s:#D7F0EB; --amber-s:#FFEDCF; --green:#3FA36C; --green-s:#DDF3E5;
+    --line:#EBD8C8; --blue:#1A73E8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.2;margin:0}
+  h2{font-size:28px;font-weight:900;margin:56px 0 8px}
+  .lead{color:var(--ink-s);margin:0 0 20px}
+
+  /* Hero */
+  .hero{text-align:center;padding:40px 0 8px}
+  .logo{width:112px;height:112px;border-radius:32px;background:var(--coral);display:grid;place-items:center;margin:0 auto 20px;box-shadow:0 12px 30px -10px rgba(232,115,90,.6)}
+  .logo svg{width:72px;height:72px}
+  .hero h1{font-size:38px;font-weight:900;letter-spacing:-.5px}
+  .hero p{font-size:20px;color:var(--ink-s);margin:12px auto 28px;max-width:440px}
+  .dl{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin:0 auto;padding:20px 24px;background:var(--coral);color:#fff;text-decoration:none;font-weight:900;font-size:22px;border-radius:22px;box-shadow:0 10px 24px -8px rgba(201,87,63,.7);transition:transform .15s}
+  .dl:active{transform:scale(.97)}
+  .dl small{display:block;font-weight:600;font-size:14px;opacity:.9}
+  .hint{font-size:15px;color:var(--ink-s);margin-top:14px}
+
+  /* Cards */
+  .card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 1px 2px rgba(59,42,38,.06),0 8px 24px -16px rgba(59,42,38,.25)}
+  .feat{display:grid;gap:12px}
+  .feat .card{display:flex;gap:16px;align-items:center}
+  .emo{flex:none;width:56px;height:56px;border-radius:50%;background:var(--coral-s);display:grid;place-items:center;font-size:28px}
+  .feat b{display:block;font-size:19px}
+  .feat span{color:var(--ink-s);font-size:16px}
+
+  .phases{display:grid;gap:10px;margin-top:14px}
+  .ph{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:14px 16px}
+  .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--coral-s);color:var(--coral);font-weight:900;display:grid;place-items:center}
+  .ph b{display:block}
+  .ph span{color:var(--ink-s);font-size:16px}
+  .pill{display:inline-block;background:var(--coral-s);border-radius:14px;padding:12px 16px;margin-top:14px;font-weight:700}
+
+  /* Steps */
+  .step{background:#fff;border-radius:28px;padding:24px 20px 28px;margin:18px 0;box-shadow:0 1px 2px rgba(59,42,38,.06),0 8px 24px -16px rgba(59,42,38,.25)}
+  .step-h{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+  .badge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+  .step h3{font-size:22px;font-weight:800}
+  .step p{margin:8px 0}
+  .tip{background:var(--teal-s);border-radius:16px;padding:12px 16px;font-size:16px;margin-top:14px}
+  .warn{background:var(--amber-s)}
+  .maybe{display:inline-block;background:var(--amber-s);color:#8a5a00;font-size:13px;font-weight:800;padding:3px 10px;border-radius:20px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.3px}
+
+  /* Phone mockups */
+  .phones{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:18px}
+  .phone{position:relative;width:250px;min-height:330px;border:9px solid #241c1a;border-radius:36px;background:linear-gradient(#ddd6d0,#cfc6bf);padding:38px 12px 22px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+  .phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:64px;height:16px;border-radius:10px;background:#241c1a}
+  .phone.light{background:#fafafa}
+  .cap{font-size:14px;color:var(--ink-s);text-align:center;margin-top:8px;font-weight:700}
+  .dlg{background:#fff;border-radius:24px;padding:18px 16px 12px;font-family:Roboto,system-ui,sans-serif;font-size:14.5px;line-height:1.4;color:#202124;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+  .dlg .t{font-size:17px;font-weight:600;margin-bottom:8px}
+  .dlg .app{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px}
+  .mini{width:30px;height:30px;border-radius:9px;background:var(--coral);display:grid;place-items:center}
+  .mini svg{width:20px;height:20px}
+  .btns{display:flex;justify-content:flex-end;gap:4px;margin-top:14px;flex-wrap:wrap}
+  .b{color:var(--blue);font-weight:600;padding:8px 12px;border-radius:20px;font-size:14px}
+  .tap{position:relative;background:var(--coral-s);color:var(--coral-d);box-shadow:0 0 0 3px var(--coral);animation:pulse 1.6s infinite}
+  .tap:after{content:"👆";position:absolute;right:-8px;bottom:-34px;font-size:28px;animation:poke 1.6s infinite}
+  .block .b{display:block;text-align:center;border:1px solid #dadce0;margin-top:8px}
+  .block .tap{border-color:transparent}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--coral)}50%{box-shadow:0 0 0 7px rgba(232,115,90,.35)}}
+  @keyframes poke{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .bar{background:#fff;border-radius:16px;padding:12px 14px;font-family:Roboto,system-ui,sans-serif;font-size:14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.15);margin-top:auto}
+  .bar .grow{flex:1}
+  .file{width:34px;height:34px;border-radius:8px;background:#e8f0fe;display:grid;place-items:center;font-size:18px}
+  .set{background:#fff;border-radius:20px;padding:14px;font-family:Roboto,system-ui,sans-serif;font-size:14px;color:#202124}
+  .set .top{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin-bottom:16px}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:12px 10px;border-radius:14px}
+  .row.tap:after{right:6px;bottom:-30px}
+  .sw{width:40px;height:22px;border-radius:12px;background:#1A73E8;position:relative;flex:none}
+  .sw:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+  .back{font-size:20px}
+  .back.tap{padding:2px 8px;border-radius:12px}
+  .back.tap:after{right:-26px;bottom:-14px;transform:rotate(-30deg)}
+  .notif{background:#fff;border-radius:20px;padding:14px;font-family:Roboto,system-ui,sans-serif;font-size:14px;color:#202124;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+  .notif .src{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f6368;margin-bottom:6px}
+  .dot{width:18px;height:18px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+  .dot svg{width:12px;height:12px}
+  .notif .t{font-weight:700;font-size:15px}
+  .notif .acts{display:flex;gap:8px;margin-top:12px}
+  .pp{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:8px}
+  .shield{width:28px;height:28px;border-radius:50%;background:#e6f4ea;display:grid;place-items:center;font-size:16px}
+  .link{color:var(--blue);font-weight:600}
+
+  /* App screen mock */
+  .appscr{background:var(--cream);border-radius:18px;padding:12px;font-size:13px}
+  .appscr .hdr{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:10px}
+  .appscr .hdr i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--coral-s);display:grid;place-items:center}
+  .hero-c{background:var(--coral);color:#fff;border-radius:18px;padding:14px}
+  .hero-c b{font-size:18px;display:block}
+  .hero-c .go{background:#fff;color:var(--coral);font-weight:900;text-align:center;border-radius:12px;padding:10px;margin-top:10px;font-size:15px}
+  .prog{background:#fff;border-radius:16px;padding:12px;margin-top:8px}
+  .track{display:flex;gap:3px;margin-top:8px}
+  .track span{height:8px;border-radius:4px;background:var(--sand)}
+
+  details{background:#fff;border-radius:20px;padding:16px 20px;margin:10px 0}
+  summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:24px;color:var(--coral);line-height:1}
+  details[open] summary:after{content:"–"}
+  details p,details li{font-size:17px}
+  details ol{padding-left:22px}
+  footer{text-align:center;color:var(--ink-s);padding:48px 0 60px;font-size:16px}
+  .center{text-align:center}
+  @media (prefers-reduced-motion:reduce){.tap,.tap:after{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="paw" viewBox="26 26 56 56"><path fill="#fff" d="M39,64 a15,12 0 1,0 30,0 a15,12 0 1,0 -30,0 Z M29.5,47 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M41.5,38 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M55.5,38 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z M67.5,47 a5.5,7.5 0 1,0 11,0 a5.5,7.5 0 1,0 -11,0 Z"/></symbol>
+</svg>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="logo"><svg><use href="#paw"/></svg></div>
+    <h1>Pastillas de Aria</h1>
+    <p>Una app muy simple para no olvidarte nunca de la pastilla de Aria.</p>
+    <a class="dl" href="https://github.com/maxpiens82/pastillas-aria/releases/latest/download/aria.apk">
+      <span>⬇️</span><span>Descargar la app<small>Para teléfonos Android</small></span>
+    </a>
+    <div class="hint">Abrí esta página <b>desde el teléfono</b> donde la querés instalar.<br>Abajo te explico cada paso 👇</div>
+  </header>
+
+  <h2>¿Para qué sirve?</h2>
+  <p class="lead">Aria tiene que tomar Ocladerm durante unas 6 semanas, y cada cuánto se la das va cambiando. La app hace las cuentas por vos.</p>
+  <div class="feat">
+    <div class="card"><div class="emo">🔔</div><div><b>Te avisa</b><span>Te llega un aviso al teléfono cuando le toca la pastilla.</span></div></div>
+    <div class="card"><div class="emo">✅</div><div><b>Anotás con un toque</b><span>Le das la pastilla y tocás «Ya se la di». Nada más.</span></div></div>
+    <div class="card"><div class="emo">📋</div><div><b>Lleva la cuenta</b><span>Sabe cuántas van, cuántas faltan y cuándo cambia la frecuencia.</span></div></div>
+  </div>
+
+  <div class="phases">
+    <div class="ph"><div class="num">1</div><div><b>Cada 12 horas</b><span>Mañana y noche, durante 15 días</span></div></div>
+    <div class="ph"><div class="num">2</div><div><b>Una vez por día</b><span>Durante 7 días</span></div></div>
+    <div class="ph"><div class="num">3</div><div><b>Día por medio</b><span>Cada 48 horas, durante 7 días</span></div></div>
+    <div class="ph"><div class="num">4</div><div><b>Dos veces por semana</b><span>Los días que elijas, durante 15 días</span></div></div>
+  </div>
+  <div class="pill">💊 Siempre es ½ pastilla de Ocladerm 16 mg</div>
+
+  <h2>Cómo instalarla</h2>
+  <p class="lead">Son unos 5 minutos y se hace una sola vez. Las ventanas pueden verse un poco distintas según el teléfono (Samsung, Motorola, Xiaomi…), pero dicen más o menos lo mismo. <b>El botón que tenés que tocar está marcado con 👆</b>.</p>
+
+  <!-- 1 -->
+  <section class="step">
+    <div class="step-h"><div class="badge">1</div><h3>Descargá la app</h3></div>
+    <p>Tocá el botón naranja <b>«Descargar la app»</b> de arriba de todo.</p>
+    <p>Puede que el teléfono te pregunte si querés descargarla igual. Tocá <b>«Descargar de todos modos»</b>.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="dlg">
+            <div class="t">¿Querés descargar el archivo de todos modos?</div>
+            Este tipo de archivo puede dañar tu dispositivo.<br><b>aria.apk</b>
+            <div class="btns"><span class="b">Cancelar</span><span class="b tap">Descargar de todos modos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">🙂 Es normal: el teléfono avisa lo mismo con cualquier app que no viene de Play Store. Esta app la hicimos nosotros para Aria.</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step">
+    <div class="step-h"><div class="badge">2</div><h3>Abrí el archivo</h3></div>
+    <p>Cuando termina de descargar, abajo aparece un aviso. Tocá <b>«Abrir»</b>.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="bar"><div class="file">📦</div><div class="grow"><b>aria.apk</b><br><span style="color:#5f6368">Descarga completa</span></div><span class="b tap">Abrir</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">🔎 ¿No lo ves? Abrí la app <b>«Archivos»</b> o <b>«Mis archivos»</b>, entrá en <b>«Descargas»</b> y tocá <b>aria.apk</b>.</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step">
+    <div class="step-h"><div class="badge">3</div><h3>Dale permiso para instalar <span class="maybe">solo la 1ª vez</span></h3></div>
+    <p>El teléfono te va a decir que no puede instalar apps de ese lugar. Tocá <b>«Configuración»</b>.</p>
+    <p>Después activá el interruptor <b>«Permitir de esta fuente»</b> y volvé con la flecha <b>←</b>.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="dlg">
+            <div class="t">Por tu seguridad…</div>
+            Tu teléfono no puede instalar apps desconocidas de esta fuente.
+            <div class="btns"><span class="b">Cancelar</span><span class="b tap">Configuración</span></div>
+          </div>
+        </div>
+        <div class="cap">Primero esta ventana</div>
+      </div>
+      <div>
+        <div class="phone light">
+          <div class="set">
+            <div class="top"><span class="back">←</span> Instalar apps desconocidas</div>
+            <div style="display:flex;align-items:center;gap:10px;margin:0 10px 14px"><span style="font-size:22px">🌐</span><b>Chrome</b></div>
+            <div class="row tap"><span>Permitir de esta fuente</span><span class="sw"></span></div>
+          </div>
+        </div>
+        <div class="cap">Después activá esto y volvé con ←</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step">
+    <div class="step-h"><div class="badge">4</div><h3>Instalá</h3></div>
+    <p>Ahora te pregunta si querés instalarla. Tocá <b>«Instalar»</b>.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="dlg">
+            <div class="app"><div class="mini"><svg><use href="#paw"/></svg></div>Pastillas de Aria</div>
+            ¿Querés instalar esta app?
+            <div class="btns"><span class="b">Cancelar</span><span class="b tap">Instalar</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step">
+    <div class="step-h"><div class="badge">5</div><h3>Si aparece «Play Protect» <span class="maybe">a veces</span></h3></div>
+    <p>Google puede desconfiar porque la app no está en Play Store. Tocá <b>«Más detalles»</b> y después <b>«Instalar de todas formas»</b>.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="dlg block">
+            <div class="pp"><div class="shield">🛡️</div>Google Play Protect</div>
+            <div class="t" style="font-size:16px">App bloqueada para proteger tu dispositivo</div>
+            Esta app podría ser no segura.
+            <div style="margin:8px 0 2px" class="link">Más detalles ⌄</div>
+            <span class="b">Aceptar</span>
+            <span class="b tap">Instalar de todas formas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">Si después pregunta <b>«¿Enviar la app para que se analice?»</b>, podés tocar cualquiera de los dos botones: no cambia nada.</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step">
+    <div class="step-h"><div class="badge">6</div><h3>Abrila</h3></div>
+    <p>¡Listo, ya está instalada! Tocá <b>«Abrir»</b>. También vas a encontrar el ícono de la patita en tu pantalla de apps.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="dlg">
+            <div class="app"><div class="mini"><svg><use href="#paw"/></svg></div>Pastillas de Aria</div>
+            App instalada.
+            <div class="btns"><span class="b">Listo</span><span class="b tap">Abrir</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step">
+    <div class="step-h"><div class="badge">7</div><h3>Seguí los pasos de la app</h3></div>
+    <p>La app te hace unas preguntas cortitas: a qué hora le das la pastilla, cuándo empezó y cuántas le diste. Después te pide dos permisos. <b>En los dos, tocá «Permitir»</b>:</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="dlg">
+            <div class="t" style="text-align:center">🔔</div>
+            <div style="text-align:center">¿Permitir que <b>Pastillas de Aria</b> te envíe notificaciones?</div>
+            <div class="block"><span class="b tap">Permitir</span><span class="b">No permitir</span></div>
+          </div>
+        </div>
+        <div class="cap">Para que te lleguen los avisos</div>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="dlg">
+            <div class="t">¿Permitir que la app se ejecute siempre en segundo plano?</div>
+            Esto podría reducir la duración de la batería.
+            <div class="btns"><span class="b">Denegar</span><span class="b tap">Permitir</span></div>
+          </div>
+        </div>
+        <div class="cap">Para que los avisos no se frenen</div>
+      </div>
+    </div>
+    <div class="tip">🔋 No gasta batería: la app solo se despierta cuando tiene que avisarte.</div>
+    <p>Al final te propone mandar un <b>aviso de prueba</b>, para ver que todo anda. ¡Y listo!</p>
+  </section>
+
+  <h2>Todos los días</h2>
+  <p class="lead">Cuando le toca, te llega un aviso. Le das ½ pastilla a Aria y tocás <b>«Ya se la di»</b>. Eso es todo.</p>
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="notif">
+          <div class="src"><span class="dot"><svg><use href="#paw"/></svg></span>Pastillas de Aria · ahora</div>
+          <div class="t">💊 Hora de la pastilla de Aria</div>
+          Dale ½ pastilla de Ocladerm. Después tocá «Ya se la di».
+          <div class="acts"><span class="b tap">Ya se la di ✓</span></div>
+        </div>
+      </div>
+      <div class="cap">Podés tocarlo directo en el aviso…</div>
+    </div>
+    <div>
+      <div class="phone light" style="padding-left:8px;padding-right:8px">
+        <div class="appscr">
+          <div class="hdr"><i>🐶</i>Pastillas de Aria</div>
+          <div class="hero-c">💊 ¡Es la hora!<b>Dale ½ pastilla a Aria</b><div class="go">✓ Ya se la di</div></div>
+          <div class="prog"><b>Etapa 1 de 4</b> · Cada 12 horas
+            <div class="track"><span style="flex:30;background:linear-gradient(90deg,var(--coral) 20%,var(--sand) 20%)"></span><span style="flex:7"></span><span style="flex:4"></span><span style="flex:4"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">…o en la app</div>
+    </div>
+  </div>
+  <div class="feat" style="margin-top:22px">
+    <div class="card"><div class="emo">🔁</div><div><b>Si se te pasa</b><span>Te vuelve a avisar a los 30 minutos, y después cada un rato.</span></div></div>
+    <div class="card"><div class="emo">↩️</div><div><b>Si tocaste por error</b><span>Aparece «Deshacer» abajo. O entrá en «Ver todas las tomas» y tocá la toma para desmarcarla.</span></div></div>
+    <div class="card"><div class="emo">⚙️</div><div><b>Para cambiar la hora o los días</b><span>Tocá el engranaje arriba a la derecha.</span></div></div>
+  </div>
+
+  <h2>¿Algún problema?</h2>
+  <details>
+    <summary>No me llegan los avisos</summary>
+    <ol>
+      <li>Abrí la app, tocá el ⚙️ y después <b>«Mandar aviso de prueba»</b>.</li>
+      <li>Si dice «Desactivados», tocá <b>«Abrir ajustes de avisos»</b> y activalos.</li>
+      <li>Fijate que el teléfono no esté en <b>«No molestar»</b>.</li>
+      <li><b>Samsung:</b> Ajustes → Aplicaciones → Pastillas de Aria → Batería → <b>Sin restricciones</b>.</li>
+      <li><b>Xiaomi:</b> mantené apretado el ícono → Información → Ahorro de batería → <b>Sin restricciones</b>, y activá <b>Inicio automático</b>.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>Me equivoqué con el día o con cuántas le di</summary>
+    <p>Tocá el ⚙️ → <b>«Volver a configurar»</b>. Te vuelve a preguntar desde la hora.</p>
+  </details>
+  <details>
+    <summary>Le di la pastilla más tarde</summary>
+    <p>No pasa nada: tocá «Ya se la di» igual. La siguiente sigue en su horario de siempre.</p>
+  </details>
+  <details>
+    <summary>Me mandaron una versión nueva</summary>
+    <p>Descargala desde esta misma página y hacé los pasos 1, 2 y 4 de nuevo (dice «Actualizar» en vez de «Instalar»). No se borra nada de lo que anotaste.</p>
+  </details>
+  <details>
+    <summary>¿Es segura?</summary>
+    <p>Sí. La hicimos para Aria. No pide cuentas, no usa internet y lo que anotás queda solo en tu teléfono.</p>
+  </details>
+
+  <div class="center" style="margin-top:40px">
+    <a class="dl" href="https://github.com/maxpiens82/pastillas-aria/releases/latest/download/aria.apk"><span>⬇️</span><span>Descargar la app<small>Para teléfonos Android</small></span></a>
+  </div>
+
+  <footer>Hecha con cariño para Aria 🐾</footer>
+</div>
+</body>
+</html>
